@@ -4,6 +4,19 @@ An academic prototype for matching purchase orders, supplier invoices and paymen
 
 ## Run locally
 
+### Follow one discrepancy
+
+After seeding the demo data and running the match, open a flagged invoice in the review queue. Compare the invoice amount with the linked purchase order and payment, record a decision, and export the queue to CSV.
+
+| Component | Where to look |
+| --- | --- |
+| Record normalization and matching | [Matching logic](backend/app/core/matcher.py) and [normalization](backend/app/core/normalizer.py) |
+| Discrepancy detection | [Rules](backend/app/core/rule_engine.py) and [Isolation Forest features](backend/app/core/ml_engine.py) |
+| Review interface | [React frontend](frontend/) |
+| Edge cases | [Tests for money, duplicates, vendor names, and matching](tests/test_reconcile.py) |
+
+### Setup
+
 Use Python 3.12 and a Node.js version supported by the Vite package in `frontend/package.json`.
 
 ```sh
